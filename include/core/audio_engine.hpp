@@ -95,7 +95,8 @@ class AudioEngine {
     static constexpr size_t PERIOD_SIZE = 64;   // In frames
     static constexpr size_t BUFFER_SIZE = 4096; // In frames
 
-    int get_bpm() { return bpm_; };
+    int get_bpm() { return bpm_; }
+    int get_bar_count() { return bar_count_; }
     int get_tape_length() { return tape_length_; }
     int get_frame_index() {
         return published_frame_index_.load(std::memory_order_relaxed);
@@ -123,6 +124,7 @@ class AudioEngine {
     Impl* impl_;
 
     int bpm_{120};
+    int bar_count_{4};
 
     std::unique_ptr<Metronome> metronome_;
 

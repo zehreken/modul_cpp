@@ -85,6 +85,8 @@ AudioEngine::~AudioEngine() {
 };
 
 bool AudioEngine::init(ProjectConfig project_config) {
+    // TODO: Uninit devices, otherwise process_audio callback is still running
+    // while this function does its job
     std::cout << "BPM: " << project_config.bpm_
               << " Bar count: " << project_config.bar_count_ << std::endl;
     metronome_ = std::make_unique<Metronome>(project_config.bpm_, 48000.0f);
@@ -101,9 +103,9 @@ bool AudioEngine::init(ProjectConfig project_config) {
     for (auto& view_tape : view_tapes_) {
         view_tape = std::vector<float>(constants::TAPE_VIEW_SIZE, 0.0f);
     }
-    //  what is tape length? tape length = bar_count * sample_rate,
-    //  assuming tapes are mono
+    // tape length = bar_count * sample_rate, tapes are mono
     bpm_ = project_config.bpm_;
+    bar_count_ = project_config.bar_count_;
     return select_devices(
         project_config.selected_playback_device_id_,
         project_config.selected_playback_device_id_

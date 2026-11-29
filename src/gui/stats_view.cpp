@@ -53,6 +53,7 @@ void StatsView::render(AudioEngine& audio_engine, bool* show) {
     ImGui::Separator();
 
     ImGui::Text("BPM: %d", audio_engine.get_bpm());
+    ImGui::Text("Bar Count: %d", audio_engine.get_bar_count());
 
     ImGui::End();
 }
