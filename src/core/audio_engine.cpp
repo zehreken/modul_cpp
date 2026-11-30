@@ -280,6 +280,8 @@ void AudioEngine::process_audio(
     float mute_factor =
         master_mute_.load(std::memory_order_relaxed) ? 0.0f : 1.0f;
     float vol = master_volume_.load(std::memory_order_relaxed);
+    // FIXME: Remainder is slow, find a better way
+    freq = metronome_->get_beat_count() % 4 == 0 ? freq * 1.2f : freq;
     float phase_incr = (TWO_PI * freq) / SAMPLE_RATE;
 
     ma_result result;
