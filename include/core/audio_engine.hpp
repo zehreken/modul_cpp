@@ -71,8 +71,14 @@ class AudioEngine {
     bool can_record();
 
     void toggle_metronome();
-    bool can_metronome_beep() const { return metronome_->can_beep(); };
-    int get_beat_count() const { return metronome_->get_beat_count(); };
+    bool can_metronome_beep() const { return metronome_->can_beep(); }
+    int get_beat_count() const { return metronome_->get_beat_count(); }
+    float get_metronome_volume() const {
+        return metronome_volume_.load(std::memory_order_relaxed);
+    }
+    void set_metronome_volume(float volume) {
+        metronome_volume_.store(volume, std::memory_order_relaxed);
+    }
 
     bool is_master_mute() const;
     void toggle_master_mute();
@@ -124,6 +130,7 @@ class AudioEngine {
     int bar_count_{4};
 
     std::unique_ptr<Metronome> metronome_;
+    std::atomic<float> metronome_volume_{0.5f};
 
     std::atomic<float> frequency_{440.0f};
     std::atomic<bool> master_mute_{false};

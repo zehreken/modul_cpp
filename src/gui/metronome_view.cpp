@@ -16,6 +16,10 @@ void MetronomeView::render(AudioEngine& audio_engine, bool* show) {
         )) {
         audio_engine.set_frequency(freq);
     }
+    float volume = audio_engine.get_metronome_volume();
+    if (ImGui::SliderFloat("Volume", &volume, 0.0f, 1.0f, "%.2f")) {
+        audio_engine.set_metronome_volume(volume);
+    }
 
     ImGui::Text("Beat count: %d", audio_engine.get_beat_count());
     for (int i = 0; i < 4; ++i) {

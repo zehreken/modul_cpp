@@ -332,9 +332,12 @@ void AudioEngine::process_audio(
 
         float out_left = 0.0f;
         float out_right = 0.0f;
-        if (can_metronome_run_ && metronome_->can_beep()) {
-            out_left += sample;
-            out_right += sample;
+        if (can_metronome_run_.load(std::memory_order_relaxed) &&
+            metronome_->can_beep()) {
+            float metronome_volume =
+                metronome_volume_.load(std::memory_order_relaxed);
+            out_left += sample * metronome_volume;
+            out_right += sample * metronome_volume;
         }
         if (can_play_through_) {
             out_left = (out_left + in_left) * 0.5f;
