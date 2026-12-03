@@ -1,6 +1,6 @@
 #include "core/metronome.hpp"
 
-// Miniaudio provides frame rate, it is sample_rate / channel_count
+// Miniaudio provides frame rate, sample count is frame rate * channel count
 // I think this is better than how cpal does it, simpler
 Metronome::Metronome(int bpm, float frame_rate) {
     tick_period_ = frame_rate * 60.0f / bpm;

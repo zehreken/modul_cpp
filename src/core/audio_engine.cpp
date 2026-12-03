@@ -1,4 +1,5 @@
 #include "core/audio_engine.hpp"
+#include "constants.hpp"
 
 #define MINIAUDIO_IMPLEMENTATION
 #include "miniaudio.h"
@@ -75,7 +76,7 @@ AudioEngine::AudioEngine() : impl_(new Impl()) {
     if (ma_context_init(nullptr, 0, nullptr, &impl_->context_) == MA_SUCCESS) {
         impl_->is_context_initialized_ = true;
         select_devices(-1, -1); // init with default devices
-        metronome_ = std::make_unique<Metronome>(120, 48000.0f);
+        metronome_ = std::make_unique<Metronome>(120, constants::SAMPLE_RATE);
     }
 }
 
@@ -89,12 +90,13 @@ bool AudioEngine::init(ProjectConfig project_config) {
     // while this function does its job
     std::cout << "BPM: " << project_config.bpm_
               << " Bar count: " << project_config.bar_count_ << std::endl;
-    metronome_ = std::make_unique<Metronome>(project_config.bpm_, 48000.0f);
+    metronome_ = std::make_unique<Metronome>(
+        project_config.bpm_, constants::SAMPLE_RATE
+    );
 
     // Currently music time is 4/4, based on this bar length is 4 / (BPM / 60)
-    // Sample rate is hardcoded (48000)
-    tape_length_ =
-        project_config.bar_count_ * 4 * 60 * 48000 / project_config.bpm_;
+    tape_length_ = project_config.bar_count_ * 4 * 60 * constants::SAMPLE_RATE /
+                   project_config.bpm_;
 
     for (auto& tape : tapes_) {
         tape = Tape(tape_length_);
@@ -222,7 +224,7 @@ bool AudioEngine::select_devices(
     config.playback.channels = 2;
     config.capture.format = ma_format_f32;
     config.capture.channels = 2;
-    config.sampleRate = static_cast<ma_uint32>(SAMPLE_RATE);
+    config.sampleRate = static_cast<ma_uint32>(constants::SAMPLE_RATE);
     config.periodSizeInFrames =
         AudioEngine::PERIOD_SIZE; // periodSizeInFrames <-> latency
     config.dataCallback = AudioEngine::c_audio_callback;
@@ -282,7 +284,7 @@ void AudioEngine::process_audio(
     float vol = master_volume_.load(std::memory_order_relaxed);
     // FIXME: Remainder is slow, find a better way
     freq = metronome_->get_beat_count() % 4 == 0 ? freq * 1.2f : freq;
-    float phase_incr = (TWO_PI * freq) / SAMPLE_RATE;
+    float phase_incr = (constants::TWO_PI * freq) / constants::SAMPLE_RATE;
 
     ma_result result;
     ma_uint32 frames_written;
@@ -373,8 +375,8 @@ void AudioEngine::process_audio(
         *output++ = out_right;
 
         phase_ += phase_incr;
-        if (phase_ >= TWO_PI)
-            phase_ -= TWO_PI;
+        if (phase_ >= constants::TWO_PI)
+            phase_ -= constants::TWO_PI;
     }
     published_frame_index_.store(frame_index_, std::memory_order_relaxed);
 
@@ -421,7 +423,7 @@ void AudioEngine::toggle_write_disk() {
     if (can_write_disk_) {
         // this can also go in Impl
         auto config = ma_encoder_config_init(
-            ma_encoding_format_wav, ma_format_f32, 2, 48000
+            ma_encoding_format_wav, ma_format_f32, 2, constants::SAMPLE_RATE
         );
         std::string file_name = "song_";
         file_name.append(std::to_string(frame_index_)).append(".wav");

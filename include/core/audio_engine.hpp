@@ -103,9 +103,6 @@ class AudioEngine {
     };
 
   private:
-    static constexpr float SAMPLE_RATE = 48000.0f;
-    static constexpr float TWO_PI = 6.28318530717958647692f;
-
     static void c_audio_callback(
         struct ma_device* device,
         void* output,
