@@ -69,14 +69,19 @@ AudioEngine::AudioEngine() : impl_(new Impl()) {
         &impl_->disk_rb_
     );
     if (result == MA_SUCCESS) {
-        std::cout << "Successfully created ring buffers" << std::endl;
+        std::cout << "Successfully created ring buffers\n";
     } else {
-        std::cout << "Failed to create ring buffers" << std::endl;
+        std::cout << "Failed to create ring buffers\n";
     }
     if (ma_context_init(nullptr, 0, nullptr, &impl_->context_) == MA_SUCCESS) {
         impl_->is_context_initialized_ = true;
-        select_devices(-1, -1); // init with default devices
-        metronome_ = std::make_unique<Metronome>(120, constants::SAMPLE_RATE);
+        if (select_devices(-1, -1)) // init with default devices
+        {
+            metronome_ =
+                std::make_unique<Metronome>(120, constants::SAMPLE_RATE);
+        } else {
+            std::cout << "Failed to initialize devices\n";
+        }
     }
 }
 
@@ -86,15 +91,24 @@ AudioEngine::~AudioEngine() {
 };
 
 bool AudioEngine::init(ProjectConfig project_config) {
-    // TODO: Uninit devices, otherwise process_audio callback is still running
-    // while this function does its job
+    if (impl_->is_device_initialized_) {
+        ma_device_uninit(&impl_->device_);
+        impl_->is_device_initialized_ = false;
+        // FIXME: This logs even at the beginning, something is not right
+        std::cout << "Uninitialized device.\n";
+    }
+
     std::cout << "BPM: " << project_config.bpm_
-              << " Bar count: " << project_config.bar_count_ << std::endl;
+              << " Bar count: " << project_config.bar_count_
+              << " Capture device: " << project_config.capture_device_id_
+              << " Playback device: " << project_config.playback_device_id_
+              << std::endl;
     metronome_ = std::make_unique<Metronome>(
         project_config.bpm_, constants::SAMPLE_RATE
     );
 
-    // Currently music time is 4/4, based on this bar length is 4 / (BPM / 60)
+    // Currently music time is 4/4, based on this bar length is 4 / (BPM /
+    // 60)
     tape_length_ = project_config.bar_count_ * 4 * 60 * constants::SAMPLE_RATE /
                    project_config.bpm_;
 
@@ -109,8 +123,7 @@ bool AudioEngine::init(ProjectConfig project_config) {
     bpm_ = project_config.bpm_;
     bar_count_ = project_config.bar_count_;
     return select_devices(
-        project_config.selected_playback_device_id_,
-        project_config.selected_playback_device_id_
+        project_config.playback_device_id_, project_config.capture_device_id_
     );
 }
 
@@ -123,7 +136,8 @@ void AudioEngine::update() {
         return;
     }
     // std::cout << frame_count << " " << BUFFER_SIZE << '\n';
-    // memcpy copies in bytes, a frame is 4 bytes * 2(channel) FIXME: hardcoded
+    // memcpy copies in bytes, a frame is 4 bytes * 2(channel) FIXME:
+    // hardcoded
 
     // scope_buffer_[scope_write_index_] = out_left;
     // scope_write_index_ = (scope_write_index_ + 1) % BUFFER_SIZE;
@@ -214,11 +228,6 @@ AudioDevices AudioEngine::get_audio_devices() {
 bool AudioEngine::select_devices(
     int playback_device_index, int capture_device_index
 ) {
-    if (impl_->is_device_initialized_) {
-        ma_device_uninit(&impl_->device_);
-        impl_->is_device_initialized_ = false;
-    }
-
     ma_device_config config = ma_device_config_init(ma_device_type_duplex);
     config.playback.format = ma_format_f32;
     config.playback.channels = 2;
@@ -255,6 +264,9 @@ bool AudioEngine::select_devices(
         MA_SUCCESS) {
         return false;
     }
+
+    playback_device_id_ = playback_device_index;
+    capture_device_id_ = capture_device_index;
 
     impl_->is_device_initialized_ = true;
     return ma_device_start(&impl_->device_) == MA_SUCCESS;

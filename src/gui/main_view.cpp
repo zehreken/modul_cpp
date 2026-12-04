@@ -55,11 +55,15 @@ void MainView::render(AudioEngine& audio_engine, Scene& scene) {
         ImGui::Separator();
         render_project_popup(audio_engine);
         if (ImGui::Button("OK")) {
+            selected_playback_device_id_ = 0;
+            selected_capture_device_id_ = 0;
             audio_engine.init(project_config_);
             ImGui::CloseCurrentPopup();
         }
         ImGui::SameLine();
         if (ImGui::Button("Cancel")) {
+            selected_playback_device_id_ = 0;
+            selected_capture_device_id_ = 0;
             ImGui::CloseCurrentPopup();
         }
         ImGui::EndPopup();
@@ -83,44 +87,45 @@ void MainView::render(AudioEngine& audio_engine, Scene& scene) {
 
 void MainView::render_project_popup(AudioEngine& audio_engine) {
     {
+        const int current_playback_device_id =
+            audio_engine.get_playback_device_id();
         ImGui::Text("Playback Device");
-        ImGui::Text(audio_devices_
-                        .playback_devices_[selected_playback_device_id_]
+        ImGui::Text(audio_devices_.playback_devices_[current_playback_device_id]
                         .name_.c_str());
         ImGui::Text(
             "Channels: %d",
-            audio_devices_.playback_devices_[selected_playback_device_id_]
+            audio_devices_.playback_devices_[current_playback_device_id]
                 .channels_
         );
         ImGui::Text(
             "Format: %d",
-            audio_devices_.playback_devices_[selected_playback_device_id_]
-                .format_
+            audio_devices_.playback_devices_[current_playback_device_id].format_
         );
         ImGui::Text(
             "Sample Rate: %d",
-            audio_devices_.playback_devices_[selected_playback_device_id_]
+            audio_devices_.playback_devices_[current_playback_device_id]
                 .sample_rate_
         );
     }
 
     ImGui::Separator();
     {
+        const int current_capture_device_id =
+            audio_engine.get_capture_device_id();
         ImGui::Text("Capture Device");
-        ImGui::Text(audio_devices_.capture_devices_[selected_capture_device_id_]
+        ImGui::Text(audio_devices_.capture_devices_[current_capture_device_id]
                         .name_.c_str());
         ImGui::Text(
             "Channels: %d",
-            audio_devices_.capture_devices_[selected_capture_device_id_]
-                .channels_
+            audio_devices_.capture_devices_[current_capture_device_id].channels_
         );
         ImGui::Text(
             "Format: %d",
-            audio_devices_.capture_devices_[selected_capture_device_id_].format_
+            audio_devices_.capture_devices_[current_capture_device_id].format_
         );
         ImGui::Text(
             "Sample Rate: %d",
-            audio_devices_.capture_devices_[selected_capture_device_id_]
+            audio_devices_.capture_devices_[current_capture_device_id]
                 .sample_rate_
         );
     }
@@ -143,10 +148,7 @@ void MainView::render_project_popup(AudioEngine& audio_engine) {
                         is_selected
                     )) {
                     selected_playback_device_id_ = static_cast<int>(i);
-                    audio_engine.select_devices(
-                        selected_playback_device_id_,
-                        selected_capture_device_id_
-                    );
+                    project_config_.playback_device_id_ = static_cast<int>(i);
                 }
             }
             ImGui::EndCombo();
@@ -168,10 +170,7 @@ void MainView::render_project_popup(AudioEngine& audio_engine) {
                         is_selected
                     )) {
                     selected_capture_device_id_ = static_cast<int>(i);
-                    audio_engine.select_devices(
-                        selected_playback_device_id_,
-                        selected_capture_device_id_
-                    );
+                    project_config_.capture_device_id_ = static_cast<int>(i);
                 }
             }
             ImGui::EndCombo();

@@ -12,8 +12,8 @@
 struct ProjectConfig {
     int bpm_{120};
     int bar_count_{4};
-    int selected_playback_device_id_{0};
-    int selected_capture_device_id_{0};
+    int playback_device_id_{0};
+    int capture_device_id_{0};
 };
 
 struct AudioDeviceInfo {
@@ -101,12 +101,14 @@ class AudioEngine {
     static constexpr size_t PERIOD_SIZE = 64;   // In frames
     static constexpr size_t BUFFER_SIZE = 4096; // In frames
 
-    int get_bpm() { return bpm_; }
-    int get_bar_count() { return bar_count_; }
-    int get_tape_length() { return tape_length_; }
-    int get_frame_index() {
+    int get_bpm() const { return bpm_; }
+    int get_bar_count() const { return bar_count_; }
+    int get_playback_device_id() const { return playback_device_id_; }
+    int get_capture_device_id() const { return capture_device_id_; }
+    int get_tape_length() const { return tape_length_; }
+    int get_frame_index() const {
         return published_frame_index_.load(std::memory_order_relaxed);
-    };
+    }
 
   private:
     static void c_audio_callback(
@@ -128,6 +130,8 @@ class AudioEngine {
 
     int bpm_{120};
     int bar_count_{4};
+    int playback_device_id_{0};
+    int capture_device_id_{0};
 
     std::unique_ptr<Metronome> metronome_;
     std::atomic<float> metronome_volume_{0.5f};

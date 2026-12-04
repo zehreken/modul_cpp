@@ -26,7 +26,7 @@ class MainView {
     RenderView render_view_;
     TapeView tape_view_;
     ControlsView controls_view_;
-    bool show_devices_view_{false};
+    bool show_devices_view_{true};
     bool show_scope_view_{false};
     bool show_mixer_view_{true};
     bool show_metronome_view_{true};

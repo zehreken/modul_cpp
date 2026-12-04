@@ -12,6 +12,4 @@ class StatsView {
 
   private:
     AudioDevices audio_devices_;
-    int selected_playback_device_id_{0};
-    int selected_capture_device_id_{0};
 };

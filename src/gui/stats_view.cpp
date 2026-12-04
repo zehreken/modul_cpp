@@ -9,44 +9,44 @@ void StatsView::render(AudioEngine& audio_engine, bool* show) {
     ImGui::Begin("Project Stats", show);
 
     {
-        ImGui::Text("Playback Device");
-        ImGui::Text(audio_devices_
-                        .playback_devices_[selected_playback_device_id_]
-                        .name_.c_str());
+        const int playback_device_id = audio_engine.get_playback_device_id();
+        ImGui::Text("Playback Device: %d", playback_device_id);
+        ImGui::Text(
+            audio_devices_.playback_devices_[playback_device_id].name_.c_str()
+        );
         ImGui::Text(
             "Channels: %d",
-            audio_devices_.playback_devices_[selected_playback_device_id_]
-                .channels_
+            audio_devices_.playback_devices_[playback_device_id].channels_
         );
         ImGui::Text(
             "Format: %d",
-            audio_devices_.playback_devices_[selected_playback_device_id_]
-                .format_
+            audio_devices_.playback_devices_[playback_device_id].format_
         );
         ImGui::Text(
             "Sample Rate: %d",
-            audio_devices_.playback_devices_[selected_playback_device_id_]
-                .sample_rate_
+            audio_devices_.playback_devices_[playback_device_id].sample_rate_
         );
     }
 
+    ImGui::Separator();
+
     {
-        ImGui::Text("Capture Device");
-        ImGui::Text(audio_devices_.capture_devices_[selected_capture_device_id_]
-                        .name_.c_str());
+        const int capture_device_id = audio_engine.get_capture_device_id();
+        ImGui::Text("Capture Device: %d", capture_device_id);
+        ImGui::Text(
+            audio_devices_.capture_devices_[capture_device_id].name_.c_str()
+        );
         ImGui::Text(
             "Channels: %d",
-            audio_devices_.capture_devices_[selected_capture_device_id_]
-                .channels_
+            audio_devices_.capture_devices_[capture_device_id].channels_
         );
         ImGui::Text(
             "Format: %d",
-            audio_devices_.capture_devices_[selected_capture_device_id_].format_
+            audio_devices_.capture_devices_[capture_device_id].format_
         );
         ImGui::Text(
             "Sample Rate: %d",
-            audio_devices_.capture_devices_[selected_capture_device_id_]
-                .sample_rate_
+            audio_devices_.capture_devices_[capture_device_id].sample_rate_
         );
     }
 
