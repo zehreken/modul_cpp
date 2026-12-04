@@ -43,7 +43,6 @@ class AudioEngine {
     void shutdown();
 
     AudioDevices get_audio_devices();
-    bool select_devices(int playback_device_index, int capture_device_index);
 
     void set_frequency(float freq) {
         frequency_.store(freq, std::memory_order_relaxed);
@@ -65,10 +64,10 @@ class AudioEngine {
     }
 
     void toggle_play_through();
-    bool can_play_through();
+    bool can_play_through() const;
 
     void toggle_record();
-    bool can_record();
+    bool can_record() const;
 
     void toggle_metronome();
     bool can_metronome_beep() const { return metronome_->can_beep(); }
@@ -94,7 +93,7 @@ class AudioEngine {
     std::vector<float>& get_view_tape(size_t id);
 
     void set_selected_tape(size_t id);
-    size_t get_selected_tape();
+    size_t get_selected_tape() const;
 
     float* get_scope_buffer();
 
@@ -125,13 +124,16 @@ class AudioEngine {
         unsigned int frame_count
     );
 
+    bool
+    select_devices(size_t playback_device_index, size_t capture_device_index);
+
     struct Impl;
     Impl* impl_;
 
     int bpm_{120};
     int bar_count_{4};
-    int playback_device_id_{0};
-    int capture_device_id_{0};
+    size_t playback_device_id_{0};
+    size_t capture_device_id_{0};
 
     std::unique_ptr<Metronome> metronome_;
     std::atomic<float> metronome_volume_{0.5f};

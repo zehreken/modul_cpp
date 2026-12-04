@@ -75,7 +75,7 @@ AudioEngine::AudioEngine() : impl_(new Impl()) {
     }
     if (ma_context_init(nullptr, 0, nullptr, &impl_->context_) == MA_SUCCESS) {
         impl_->is_context_initialized_ = true;
-        if (select_devices(-1, -1)) // init with default devices
+        if (select_devices(0, 0)) // init with default devices
         {
             metronome_ =
                 std::make_unique<Metronome>(120, constants::SAMPLE_RATE);
@@ -226,7 +226,7 @@ AudioDevices AudioEngine::get_audio_devices() {
 }
 
 bool AudioEngine::select_devices(
-    int playback_device_index, int capture_device_index
+    size_t playback_device_index, size_t capture_device_index
 ) {
     ma_device_config config = ma_device_config_init(ma_device_type_duplex);
     config.playback.format = ma_format_f32;
@@ -457,7 +457,7 @@ void AudioEngine::toggle_play_through() {
     can_play_through_ = !can_play_through_;
 }
 
-bool AudioEngine::can_play_through() { return can_play_through_; }
+bool AudioEngine::can_play_through() const { return can_play_through_; }
 
 // When load operation is not used, it is seq_cst load
 void AudioEngine::toggle_record() {
@@ -467,7 +467,7 @@ void AudioEngine::toggle_record() {
     }
 }
 
-bool AudioEngine::can_record() { return can_record_; }
+bool AudioEngine::can_record() const { return can_record_; }
 
 void AudioEngine::toggle_metronome() {
     can_metronome_run_ = !can_metronome_run_;
@@ -528,7 +528,7 @@ void AudioEngine::set_selected_tape(size_t id) {
 }
 
 // TODO: this should named to id
-size_t AudioEngine::get_selected_tape() {
+size_t AudioEngine::get_selected_tape() const {
     return selected_tape_.load(std::memory_order_relaxed);
 }
 

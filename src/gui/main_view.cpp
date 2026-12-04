@@ -55,15 +55,11 @@ void MainView::render(AudioEngine& audio_engine, Scene& scene) {
         ImGui::Separator();
         render_project_popup(audio_engine);
         if (ImGui::Button("OK")) {
-            selected_playback_device_id_ = 0;
-            selected_capture_device_id_ = 0;
             audio_engine.init(project_config_);
             ImGui::CloseCurrentPopup();
         }
         ImGui::SameLine();
         if (ImGui::Button("Cancel")) {
-            selected_playback_device_id_ = 0;
-            selected_capture_device_id_ = 0;
             ImGui::CloseCurrentPopup();
         }
         ImGui::EndPopup();
@@ -135,19 +131,20 @@ void MainView::render_project_popup(AudioEngine& audio_engine) {
     }
     if (!audio_devices_.playback_devices_.empty()) {
         const char* current_label =
-            audio_devices_.playback_devices_[selected_playback_device_id_]
+            audio_devices_
+                .playback_devices_[project_config_.playback_device_id_]
                 .name_.c_str();
 
         if (ImGui::BeginCombo("Output Device", current_label)) {
             for (size_t i = 0; i < audio_devices_.playback_devices_.size();
                  ++i) {
                 bool is_selected =
-                    (selected_playback_device_id_ == static_cast<int>(i));
+                    (project_config_.playback_device_id_ ==
+                     static_cast<int>(i));
                 if (ImGui::Selectable(
                         audio_devices_.playback_devices_[i].name_.c_str(),
                         is_selected
                     )) {
-                    selected_playback_device_id_ = static_cast<int>(i);
                     project_config_.playback_device_id_ = static_cast<int>(i);
                 }
             }
@@ -157,19 +154,18 @@ void MainView::render_project_popup(AudioEngine& audio_engine) {
 
     if (!audio_devices_.capture_devices_.empty()) {
         const char* current_label =
-            audio_devices_.capture_devices_[selected_capture_device_id_]
+            audio_devices_.capture_devices_[project_config_.capture_device_id_]
                 .name_.c_str();
 
         if (ImGui::BeginCombo("Input Devices", current_label)) {
             for (size_t i = 0; i < audio_devices_.capture_devices_.size();
                  ++i) {
                 bool is_selected =
-                    (selected_capture_device_id_ == static_cast<int>(i));
+                    (project_config_.capture_device_id_ == static_cast<int>(i));
                 if (ImGui::Selectable(
                         audio_devices_.capture_devices_[i].name_.c_str(),
                         is_selected
                     )) {
-                    selected_capture_device_id_ = static_cast<int>(i);
                     project_config_.capture_device_id_ = static_cast<int>(i);
                 }
             }
