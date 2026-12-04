@@ -75,7 +75,7 @@ AudioEngine::AudioEngine() : impl_(new Impl()) {
     }
     if (ma_context_init(nullptr, 0, nullptr, &impl_->context_) == MA_SUCCESS) {
         impl_->is_context_initialized_ = true;
-        if (select_devices(0, 0)) // init with default devices
+        if (select_devices(-1, -1)) // init with default devices
         {
             metronome_ =
                 std::make_unique<Metronome>(120, constants::SAMPLE_RATE);
