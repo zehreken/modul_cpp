@@ -32,6 +32,8 @@ void MainView::render(AudioEngine& audio_engine, Scene& scene) {
             }
             if (ImGui::MenuItem("Tapes", nullptr, &show_tape_view_)) {
             }
+            if (ImGui::MenuItem("Soundbank", nullptr, &show_soundbank_view_)) {
+            }
             ImGui::EndMenu();
         }
         if (audio_engine.can_record()) {
@@ -79,6 +81,8 @@ void MainView::render(AudioEngine& audio_engine, Scene& scene) {
         tape_view_.render(audio_engine, &show_tape_view_);
     if (show_controls_view_)
         controls_view_.render(audio_engine, &show_controls_view_);
+    if (show_soundbank_view_)
+        soundbank_view_.render(audio_engine, &show_soundbank_view_);
 }
 
 void MainView::render_project_popup(AudioEngine& audio_engine) {

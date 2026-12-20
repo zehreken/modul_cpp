@@ -152,6 +152,7 @@ add_executable(modul_app
     src/gui/render_view.cpp
     src/gui/tape_view.cpp
     src/gui/controls_view.cpp
+    src/gui/soundbank_view.cpp
 )
 
 # 7. Set include paths (imgui's come through the linked target)
