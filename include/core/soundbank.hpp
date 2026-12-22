@@ -4,7 +4,7 @@
 
 class Soundbank {
   public:
-    void init();
+    Soundbank();
 
   private:
     std::vector<std::vector<float>> sounds_;

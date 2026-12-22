@@ -139,6 +139,7 @@ embed_text(shaders/circle.frag circle_frag)
 # 6. Define the executable target — just our own sources now.
 add_executable(modul_app
     src/main.cpp
+    src/miniaudio.cpp
     src/core/audio_engine.cpp
     src/core/tape.cpp
     src/gui/main_view.cpp

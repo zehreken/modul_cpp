@@ -1,9 +1,6 @@
 #include "core/audio_engine.hpp"
 #include "constants.hpp"
-
-#define MINIAUDIO_IMPLEMENTATION
 #include "miniaudio.h"
-
 #include <algorithm>
 #include <cmath>
 #include <cstring>
