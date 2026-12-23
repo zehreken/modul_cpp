@@ -1,11 +1,12 @@
 #include "core/soundbank.hpp"
+#include "constants.hpp"
 #include "miniaudio.h"
 #include <filesystem>
 #include <iostream>
 
 Soundbank::Soundbank() {
     ma_decoder_config decoder_config =
-        ma_decoder_config_init(ma_format_f32, 1, 48000);
+        ma_decoder_config_init(ma_format_f32, 1, constants::SAMPLE_RATE);
     uint64_t total_frames = 0;
     for (auto& file : std::filesystem::directory_iterator{
              "/Users/zehre/Documents/Soundbank/TR-808-44.1kHz-16bit"
