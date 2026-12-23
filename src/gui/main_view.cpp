@@ -3,7 +3,9 @@
 
 MainView::MainView(AudioEngine& audio_engine) : stats_view_(audio_engine) {}
 
-void MainView::render(AudioEngine& audio_engine, Scene& scene) {
+void MainView::render(
+    AudioEngine& audio_engine, Scene& scene, Soundbank& soundbank
+) {
     bool show_new_project_modal = false;
     if (ImGui::BeginMainMenuBar()) {
         if (ImGui::BeginMenu("File")) {
@@ -82,7 +84,7 @@ void MainView::render(AudioEngine& audio_engine, Scene& scene) {
     if (show_controls_view_)
         controls_view_.render(audio_engine, &show_controls_view_);
     if (show_soundbank_view_)
-        soundbank_view_.render(audio_engine, &show_soundbank_view_);
+        soundbank_view_.render(soundbank, &show_soundbank_view_);
 }
 
 void MainView::render_project_popup(AudioEngine& audio_engine) {

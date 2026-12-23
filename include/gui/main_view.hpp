@@ -1,5 +1,6 @@
 #pragma once
 
+#include "core/soundbank.hpp"
 #include "gui/controls_view.hpp"
 #include "gui/metronome_view.hpp"
 #include "gui/mixer_view.hpp"
@@ -17,7 +18,7 @@ class MainView {
   public:
     MainView(AudioEngine& audio_engine);
     void render_project_popup(AudioEngine& audio_engine);
-    void render(AudioEngine& audio_engine, Scene& scene);
+    void render(AudioEngine& audio_engine, Scene& scene, Soundbank& soundbank);
 
   private:
     StatsView stats_view_;

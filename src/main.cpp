@@ -7,6 +7,7 @@
 #include <tracy/Tracy.hpp>
 
 #include "core/audio_engine.hpp"
+#include "core/soundbank.hpp"
 #include "gui/main_view.hpp"
 #include "renderer/scene.hpp"
 #include "renderer/shader.hpp"
@@ -61,6 +62,7 @@ int main() {
     ImGui_ImplGlfw_InitForOpenGL(window, true);
     ImGui_ImplOpenGL3_Init("#version 150");
 
+    Soundbank soundbank;
     AudioEngine audio_engine;
     audio_engine.init(ProjectConfig{});
 
@@ -97,7 +99,7 @@ int main() {
         // FIX: Calculate delta time, unused atm
         double delta_time = glfwGetTime() - elapsed_time;
         elapsed_time = glfwGetTime();
-        main_view.render(audio_engine, *scene);
+        main_view.render(audio_engine, *scene, soundbank);
 
         {
             ZoneScopedN("ImGui.Render");

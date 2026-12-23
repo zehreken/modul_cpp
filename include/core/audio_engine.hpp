@@ -7,7 +7,6 @@
 
 #include "constants.hpp"
 #include "core/metronome.hpp"
-#include "core/soundbank.hpp"
 #include "core/tape.hpp"
 
 struct ProjectConfig {
@@ -130,8 +129,6 @@ class AudioEngine {
 
     struct Impl;
     Impl* impl_;
-
-    Soundbank soundbank_;
 
     int bpm_{120};
     int bar_count_{4};
