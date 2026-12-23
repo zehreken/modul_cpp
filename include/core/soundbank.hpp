@@ -1,16 +1,16 @@
 #pragma once
 
+#include <map>
 #include <string>
-#include <unordered_map>
 #include <vector>
 
 class Soundbank {
   public:
     Soundbank();
-    const std::unordered_map<std::string, std::vector<float>>& get() const {
+    const std::map<std::string, std::vector<float>>& get() const {
         return name_to_sound_;
     };
 
   private:
-    std::unordered_map<std::string, std::vector<float>> name_to_sound_;
+    std::map<std::string, std::vector<float>> name_to_sound_;
 };
