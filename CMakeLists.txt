@@ -156,6 +156,7 @@ add_executable(modul_app
     src/gui/soundbank_view.cpp
     src/core/soundbank.cpp
     src/gui/sequencer_view.cpp
+    src/core/sequencer.cpp
 )
 
 # 7. Set include paths (imgui's come through the linked target)
