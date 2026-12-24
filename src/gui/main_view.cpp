@@ -36,6 +36,8 @@ void MainView::render(
             }
             if (ImGui::MenuItem("Soundbank", nullptr, &show_soundbank_view_)) {
             }
+            if (ImGui::MenuItem("Sequencer", nullptr, &show_sequencer_view_)) {
+            }
             ImGui::EndMenu();
         }
         if (audio_engine.can_record()) {
@@ -84,7 +86,9 @@ void MainView::render(
     if (show_controls_view_)
         controls_view_.render(audio_engine, &show_controls_view_);
     if (show_soundbank_view_)
-        soundbank_view_.render(soundbank, &show_soundbank_view_);
+        soundbank_view_.render(audio_engine, soundbank, &show_soundbank_view_);
+    if (show_sequencer_view_)
+        sequencer_view_.render(audio_engine, soundbank, &show_sequencer_view_);
 }
 
 void MainView::render_project_popup(AudioEngine& audio_engine) {

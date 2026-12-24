@@ -6,6 +6,7 @@
 #include "gui/mixer_view.hpp"
 #include "gui/render_view.hpp"
 #include "gui/scope_view.hpp"
+#include "gui/sequencer_view.hpp"
 #include "gui/soundbank_view.hpp"
 #include "gui/stats_view.hpp"
 #include "gui/tape_view.hpp"
@@ -29,6 +30,7 @@ class MainView {
     TapeView tape_view_;
     ControlsView controls_view_;
     SoundbankView soundbank_view_;
+    SequencerView sequencer_view_;
 
     bool show_devices_view_{true};
     bool show_scope_view_{false};
@@ -38,6 +40,7 @@ class MainView {
     bool show_tape_view_{true};
     bool show_controls_view_{true};
     bool show_soundbank_view_{true};
+    bool show_sequencer_view_{true};
 
     ProjectConfig project_config_;
     AudioDevices audio_devices_;
