@@ -13,7 +13,7 @@ void SoundbankView::render(
         ImGui::PushID(p.first.c_str());
         if (ImGui::Button(">")) {
             Voice voice;
-            voice.frames_ = &soundbank.get().at(p.first.c_str());
+            voice.frames_ = &p.second;
             voice.index_ = 0;
             audio_engine.sample_voice_ = voice;
         }

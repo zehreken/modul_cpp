@@ -114,7 +114,7 @@ class AudioEngine {
         return published_frame_index_.load(std::memory_order_relaxed);
     }
 
-    // Plays from Soundback view
+    // Plays from soundbank view
     Voice sample_voice_;
 
   private:

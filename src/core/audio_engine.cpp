@@ -3,6 +3,7 @@
 #include "miniaudio.h"
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
 #include <cstring>
 #include <iostream>
 #include <string>
@@ -354,9 +355,10 @@ void AudioEngine::process_audio(
         }
 
         if (sample_voice_.frames_) {
-            float sample = sample_voice_.frames_->at(sample_voice_.index_);
-            out_left += sample * 0.5f;
-            out_right += sample * 0.5f;
+            float sample_voice =
+                sample_voice_.frames_->at(sample_voice_.index_);
+            out_left += sample_voice * 0.5f;
+            out_right += sample_voice * 0.5f;
             sample_voice_.index_ += 1;
             if (sample_voice_.index_ == sample_voice_.frames_->size())
                 sample_voice_.frames_ = nullptr;
