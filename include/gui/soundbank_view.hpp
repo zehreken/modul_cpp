@@ -1,8 +1,9 @@
 #pragma once
 
-class Soundbank; // Forward declaration
+class AudioEngine; // Forward declaration
+class Soundbank;   // Forward declaration
 
 class SoundbankView {
   public:
-    void render(Soundbank& soundbank, bool* show);
+    void render(AudioEngine& audio_engine, Soundbank& soundbank, bool* show);
 };

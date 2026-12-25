@@ -353,6 +353,15 @@ void AudioEngine::process_audio(
             out_right = (out_right + in_right) * 0.5f;
         }
 
+        if (sample_voice_.frames_) {
+            float sample = sample_voice_.frames_->at(sample_voice_.index_);
+            out_left += sample * 0.5f;
+            out_right += sample * 0.5f;
+            sample_voice_.index_ += 1;
+            if (sample_voice_.index_ == sample_voice_.frames_->size())
+                sample_voice_.frames_ = nullptr;
+        }
+
         if (can_record_) {
             tapes_[selected_tape_].write(
                 frame_index_, (in_left + in_right) * 0.5f

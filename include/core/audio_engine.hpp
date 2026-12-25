@@ -30,6 +30,11 @@ struct AudioDevices {
     std::vector<AudioDeviceInfo> capture_devices_;
 };
 
+struct Voice {
+    const std::vector<float>* frames_;
+    uint32_t index_;
+};
+
 class AudioEngine {
   public:
     explicit AudioEngine();
@@ -108,6 +113,9 @@ class AudioEngine {
     int get_frame_index() const {
         return published_frame_index_.load(std::memory_order_relaxed);
     }
+
+    // Plays from Soundback view
+    Voice sample_voice_;
 
   private:
     static void c_audio_callback(
